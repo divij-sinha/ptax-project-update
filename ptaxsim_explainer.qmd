@@ -577,7 +577,7 @@ total_exe <- pin_details_current %>%
     pull(exe_total)
 
 cy_display <- current_year + 1
-pr_display <- prior_year + 1
+py_display <- prior_year + 1
 ```
 
 ## Key Points
@@ -889,7 +889,7 @@ See the breakdown of the change in Commercial Share for each district in [Append
 
 ## [How did a change in the Tax Levy affect my bill?]{style="color: #E9AA01;"}
 
-Your tax bill changed due to the change in the [**Tax Levy**]{style="color: #E9AA01;"}, or the total amount of taxes imposed by the government. The total [**Tax Levy**]{style="color: #E9AA01;"} for all tax districts for your property __`r change_str(total_levy_current-total_levy_prior, "past")`__ by __`r label_p_ltx(abs((total_levy_current-total_levy_prior)/total_levy_prior))`__ between `r py_display` and `r cy_display` which caused your tax bill to __`r change_str(total_levy_current-total_levy_prior, "word")`__ by `r render_name(label_dol_amt(abs(change_from_levy)),change_str(change_from_levy,"past"))`.
+Your tax bill changed due to the change in the [**Tax Levy**]{style="color: #E9AA01;"}, or the total amount of taxes imposed by the government. The total [**Tax Levy**]{style="color: #E9AA01;"} for all tax districts for your property __`r change_str(total_levy_current-total_levy_prior, "past")`__ by __`r label_p_ltx(abs((total_levy_current-total_levy_prior)/total_levy_prior))`__ between `r prior_year` and `r cy_display` which caused your tax bill to __`r change_str(total_levy_current-total_levy_prior, "word")`__ by `r render_name(label_dol_amt(abs(change_from_levy)),change_str(change_from_levy,"past"))`.
 
 ::: {.column-margin}
 See the breakdown of the tax levy change for each district in [Appendix C](#appendix-c-property-tax-districts)
