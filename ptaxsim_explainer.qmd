@@ -639,7 +639,7 @@ pin_details_display = pin_details_current %>%
          "Total Exemptions" = as.character(rowSums(across(starts_with("exe_")) > 0)),
          "Last Assessment Year" = as.character(assessment_year),
          "Total Tax Bill" = as.character(
-            currency(round(sum(tax_bill_current$tax_amt_post_exe))),digits = 0
+            currency(round(sum(tax_bill_current$tax_amt_post_exe)),digits = 0)
          )
          )  %>%
   left_join(class_desc, by = c("class" = "class_code")) %>%
