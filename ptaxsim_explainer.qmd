@@ -719,6 +719,10 @@ tax_bill_current %>%
     "District" = agency_name,
     "Amount Owed" = tax_amt_post_exe
   ) %>%
+  bind_rows(
+    tibble(District = "Total",
+           `Amount Owed` = round(sum(tax_bill_current$tax_amt_post_exe)))
+  ) %>%
   gt() %>%
   data_color(
     columns = "District",
@@ -726,10 +730,6 @@ tax_bill_current %>%
     # method = "factor",
     colors = css_get_colors,
     autocolor_text = FALSE
-  ) %>%
-  bind_rows(
-    tibble(District = "Total",
-           `Amount Owed` = round(sum(tax_bill_current$tax_amt_post_exe)))
   )
   fmt_currency("Amount Owed")
 ```
