@@ -726,7 +726,7 @@ tax_bill_current %>%
     # method = "factor",
     colors = css_get_colors,
     autocolor_text = FALSE
-  )
+  ) %>%
   fmt_currency("Amount Owed")
 ```
 
