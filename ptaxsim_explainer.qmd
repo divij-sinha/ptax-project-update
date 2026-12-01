@@ -586,8 +586,11 @@ Your tax bill `r render_name(render_pin14)` was approximately `r label_dol_amt(p
 
 `r if (change_from_levy<0) "A" else "An"` `r change_str(change_from_levy, 'word')` of `r render_name(label_dol_amt(abs(change_from_levy)),change_str(change_from_levy, "past"))` was due to the changes in the amount of taxes collected by the government. `r if (change_from_share<0) "A" else "An"` `r change_str(change_from_share, 'word')` of `r render_name(label_dol_amt(abs(change_from_share)),change_str(change_from_share, "past"))` was due to changes in assessed values. `r if (change_leftover<0) "A" else "An"` `r change_str(change_leftover, 'word')` of `r label_dol_amt(abs(change_leftover))` was due to other factors. The combined change from these factors was that your tax bill __`r change_str(tax_bill_change, 'past')`__ by `r render_name(label_dol_amt(abs(tax_bill_change)),change_str(tax_bill_change, 'past'))` from `r py_display` to `r cy_display`. 
 
-::: {`r ".callout-note"` appearance="minimal"} ::: :::
-{.column-margin} \>In Cook County, property taxes are billed in the following year. In 2026, for example, taxpayers pay bills from tax year 2025. In this report, the year the bills are paid is shown instead of the tax year. This report covers `r py_display` (tax year `r prior_year`) to `r cy_display` (tax year `r current_year`). :::
+:::: {.column-margin}
+::: {.callout-note appearance="minimal"}
+In Cook County, property taxes are billed in the following year. In 2026, for example, taxpayers pay bills from tax year 2025. In this report, the year the bills are paid is shown instead of the tax year. This report covers `r py_display` (tax year `r prior_year`) to `r cy_display` (tax year `r current_year`).
+:::
+::::
 
 ## What are property taxes?
 
