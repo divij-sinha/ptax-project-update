@@ -719,10 +719,6 @@ tax_bill_current %>%
     "District" = agency_name,
     "Amount Owed" = tax_amt_post_exe
   ) %>%
-  bind_rows(
-    tibble(District = "Total",
-           `Amount Owed` = round(sum(tax_bill_current$tax_amt_post_exe)))
-  ) %>%
   gt() %>%
   data_color(
     columns = "District",
@@ -734,7 +730,7 @@ tax_bill_current %>%
   fmt_currency("Amount Owed")
 ```
 
-Your total tax bill is the result of the taxes you pay to each of these jurisdictions. The pie chart on the right shows how your tax bill was divided among the jurisdictions.
+Your total tax bill (`r scales::dollar(round(sum(tax_bill_current$tax_amt_post_exe)))` is the result of the taxes you pay to each of these jurisdictions. The pie chart on the right shows how your tax bill was divided among the jurisdictions.
 
 ``` {r max-val-text}
 # find max of value of assign text based on that
