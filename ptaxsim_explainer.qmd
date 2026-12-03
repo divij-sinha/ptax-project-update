@@ -817,6 +817,12 @@ Your property’s share of the tax base also affects your bill. This share is ho
 
 `r change_from_share_text`
 
+:::: {.column-margin}
+::: {.callout-note appearance="minimal"}
+These three parts are also impacted by changes in the levies---meaning that A, B, and C will not precisely sum to the total impact from assessed values.
+:::
+::::
+
 This share can be broken up into three parts that impact your bill:
 
 ```{css}
