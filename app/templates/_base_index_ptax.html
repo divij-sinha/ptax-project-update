@@ -61,11 +61,29 @@
                 class="btn btn-primary btn-lg bg-info w-100"
                 id="search-button"
               >
-                Search
+                Search Your Property
               </button>
             </div>
           </div>
         </form>
+        <div class="row justify-content-center mb-3">
+          <div
+            class="alert alert-secondary col-md-9 d-flex flex-wrap justify-content-center align-items-center gap-2 text-center"
+            role="alert"
+          >
+            <label for="jurisdiction-input" class="mb-0">
+              To instead view a report on your neighborhood or municipality, select your jurisdiction here:
+            </label>
+            <input
+              id="jurisdiction-input"
+              list="jurisdiction-list"
+              class="form-control form-control-sm w-auto"
+              placeholder="Start typing a place..."
+              autocomplete="off"
+            />
+            <datalist id="jurisdiction-list"></datalist>
+          </div>
+        </div>
         <div class="row justify-content-center mb-3">
           <div
             class="alert alert-primary col-md-9 gap-2 text-center"
@@ -73,7 +91,7 @@
           >
             While our search tool can handle addresses and some ambiguity, we
             recommend using a PIN for the most accurate results. If you have a
-            14-digit PIN, please enter it in the search box below. You can find
+            14-digit PIN, please enter it in the search box above. You can find
             your pin using
             <a href="https://maps.cookcountyil.gov/cookviewer/">
               Cook County's Cookviewer tool here -
@@ -95,3 +113,31 @@
 {% endblock %} {% block script %}
 <script src="assets/index.js"></script>
 {% endblock %}
+
+<script src="jurisdictions.js"></script>
+<script>
+  // Build a case-insensitive lookup map from name -> URL
+  const urlMap = new Map(
+    jurisdictions.map(item => [item.name.toLowerCase(), item.url])
+  );
+
+  // Populate the <datalist> with all 237 options
+  const datalistEl = document.getElementById('jurisdiction-list');
+  const fragment = document.createDocumentFragment();
+  jurisdictions.forEach(item => {
+    const option = document.createElement('option');
+    option.value = item.name;
+    fragment.appendChild(option);
+  });
+  datalistEl.appendChild(fragment);
+
+  // Open the report in a new tab when a user selects a match
+  const inputEl = document.getElementById('jurisdiction-input');
+  inputEl.addEventListener('change', function () {
+    const url = urlMap.get(this.value.trim().toLowerCase());
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      this.value = ''; // Clears the input box after opening the new tab
+    }
+  });
+</script>
