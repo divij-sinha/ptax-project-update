@@ -814,14 +814,7 @@ open_dataset("data/typical_tercile_changes.parquet") %>%
   add_column(Values = c('Lower', 'Typical', 'Higher'), .before=1) %>%
   select(-display_name, -tercile, -min_eav, -max_eav) %>%
   rename_with(~ str_to_title(str_replace_all(., "_", " "))) %>%
-  gt() %>%
-  data_color(
-    columns = "Values",
-    target_columns = everything(),
-    # method = "factor",
-    colors = css_get_colors,
-    autocolor_text = FALSE
-  )
+  gt() 
 ```
 
 
