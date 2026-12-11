@@ -808,7 +808,7 @@ quadrant_chart
 The below table shows the typical changes for residential taxpayers in `r display_name_target` acorss lower, typical, and higher valued homes.
 
 ```{r}
-open_dataset("data/typical_tercile_changes.parquet") %>%
+arrow::open_dataset("data/typical_tercile_changes.parquet") %>%
   collect() %>%
   filter(display_name == {display_name_target}) %>%
   add_column(Values = c('Lower', 'Typical', 'Higher'), .before=1) %>%
