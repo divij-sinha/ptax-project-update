@@ -805,18 +805,32 @@ The change in your tax bill is depicted in the figure below.
 quadrant_chart
 ```
 
-The below table shows the typical changes for residential taxpayers in `r display_name_target` acorss lower, typical, and higher valued homes.
+The below table shows the typical changes for residential taxpayers in `r display_name_target` across lower, typical, and higher valued homes.
 
 ```{r}
-arrow::open_dataset("data/typical_tercile_changes.parquet") %>%
+typical_data <- arrow::open_dataset("data/typical_tercile_changes.parquet") %>%
   collect() %>%
   filter(display_name == {display_name_target}) %>%
-  add_column(Values = c('Lower', 'Typical', 'Higher'), .before=1) %>%
+  add_column(Values = c('Lower', 'Typical', 'Higher'), .before=1) 
+  
+typical_data %>%
   select(-display_name, -tercile, -min_eav, -max_eav) %>%
   rename_with(~ str_to_title(str_replace_all(., "_", " "))) %>%
   gt() 
+
+current_eav <- tax_bill_current %>% distinct(eav) %>% pull(eav)
+
+values_type <- typical_data %>% filter(min_eav <= current_eav,
+                        max_eav >= current_eav,
+                        Values == "") %>%
+  pull(Values)
+
+if (str_length(values_type) == 0){
+  values_type <- 'not typically valued'
+}
 ```
 
+Your property is valued in the `r values_type` category.
 
 ## [How did changes in assessments affect my bill?]{style="color: #011E56;"}
 
