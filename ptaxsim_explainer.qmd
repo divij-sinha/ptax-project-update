@@ -553,8 +553,8 @@ quadrant_chart = ggplot() +
   annotate("text", x = min*.98, y = max*0.05, label = "Decreased Tax Share", hjust = 0, size =3.5) +  # Label at the end of negative x-axis
   annotate("text", x = 0, y = max*.95, label = "Increased Levy", size =3.5) + # Label at the top of x-axis
   annotate("text", x = 0, y = min*.95, label = "Decreased Levy", size = 3.5) +  # Label at the top of x-axis
-  annotate("text", x = max*.5, y = max*.5, label = "Tax Bill Increases",fontface = "bold") +
-  annotate("text", x = min*.5, y = min*.5, label = "Tax Bill Decreases",fontface = "bold") +
+  annotate("text", x = max*.5, y = max*.8, label = "Tax Bill Increases",fontface = "bold") +
+  annotate("text", x = min*.5, y = min*.8, label = "Tax Bill Decreases",fontface = "bold") +
   annotate("text", x = change_from_share, y = change_from_levy*.9, label = "Your Bill", size = 3)
 ```
 

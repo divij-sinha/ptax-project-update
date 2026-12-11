@@ -284,7 +284,6 @@ display_two_bills <- function(df1, df2, import_col) {
         mutate(change_in_eav_res_share = (eav_res_share_df2 - eav_res_share_df1) / eav_res_share_df1) %>%
         mutate(change_in_com_share = (com_share_df2 - com_share_df1) / com_share_df1) %>%
         mutate(change_in_tax = final_tax_df2 - final_tax_df1) %>%
-        mutate(change_in_tax_bar = change_in_tax) %>%
         select(!c(final_tax_df1, final_tax_df2)) %>%
         group_by(agency_major_type) %>%
         gt() %>%
@@ -317,7 +316,6 @@ display_two_bills <- function(df1, df2, import_col) {
         cols_label(
             agency_name = "Tax District",
             change_in_tax = "Change in Tax Amount",
-            change_in_tax_bar = "",
             agency_total_ext_df1 = "Tax Levy Prior",
             agency_total_ext_df2 = "Tax Levy Current",
             eav_res_share_df1 = "EAV Residential Share Prior",
@@ -328,7 +326,7 @@ display_two_bills <- function(df1, df2, import_col) {
             change_in_eav_res_share = "Change in EAV Residential Share",
             change_in_com_share = "Change in Commercial Share"
         ) %>%
-        cols_hide(columns = !(contains(import_col) | c("agency_name", "change_in_tax", "change_in_tax_bar")))
+        cols_hide(columns = !(contains(import_col) | c("agency_name", "change_in_tax")))
 }
 
 display_two_bills_simplified <- function(df1, df2, import_col) {
@@ -375,7 +373,6 @@ display_two_bills_simplified <- function(df1, df2, import_col) {
 
     inner_join(df1, df2, by = join_by(agency_major_type == agency_major_type)) %>%
         mutate(change_in_tax = final_tax_group_df2 - final_tax_group_df1) %>%
-        mutate(change_in_tax_bar = change_in_tax) %>%
         select(!c(final_tax_group_df1, final_tax_group_df2)) %>%
         group_by(agency_major_type) %>%
         gt() %>%
@@ -402,9 +399,8 @@ display_two_bills_simplified <- function(df1, df2, import_col) {
         cols_label(
             agency_major_type = "",
             change_in_tax = "Change in Tax Amount",
-            change_in_tax_bar = "",
         ) %>%
-        cols_hide(columns = !(contains(import_col) | c("agency_major_type", "change_in_tax", "change_in_tax_bar")))
+        cols_hide(columns = !(contains(import_col) | c("agency_major_type", "change_in_tax")))
 }
 
 display_two_bills_MISMATCHED <- function(df1, df2, import_col) {
@@ -443,7 +439,6 @@ display_two_bills_MISMATCHED <- function(df1, df2, import_col) {
         mutate(change_in_eav_res_share = (eav_res_share_df2 - eav_res_share_df1) / eav_res_share_df1) %>%
         mutate(change_in_com_share = (com_share_df2 - com_share_df1) / com_share_df1) %>%
         mutate(change_in_tax = final_tax_df2 - final_tax_df1) %>%
-        mutate(change_in_tax_bar = change_in_tax) %>%
         select(!c(final_tax_df1, final_tax_df2)) %>%
         group_by(agency_major_type) %>%
         gt() %>%
@@ -476,7 +471,6 @@ display_two_bills_MISMATCHED <- function(df1, df2, import_col) {
         cols_label(
             agency_name = "Tax District",
             change_in_tax = "Change in Tax Amount",
-            change_in_tax_bar = "",
             agency_total_ext_df1 = "Tax Levy Prior",
             agency_total_ext_df2 = "Tax Levy Current",
             eav_res_share_df1 = "EAV Residential Share Prior",
@@ -487,7 +481,7 @@ display_two_bills_MISMATCHED <- function(df1, df2, import_col) {
             change_in_eav_res_share = "Change in EAV Residential Share",
             change_in_com_share = "Change in Commercial Share"
         ) %>%
-        cols_hide(columns = !(contains(import_col) | c("agency_name", "change_in_tax", "change_in_tax_bar")))
+        cols_hide(columns = !(contains(import_col) | c("agency_name", "change_in_tax")))
 }
 
 display_two_bills_simplified_MISMATCHED <- function(df1, df2, import_col) {
@@ -532,7 +526,6 @@ display_two_bills_simplified_MISMATCHED <- function(df1, df2, import_col) {
 
     inner_join(df1, df2, by = join_by(agency_major_type == agency_major_type)) %>%
         mutate(change_in_tax = final_tax_group_df2 - final_tax_group_df1) %>%
-        mutate(change_in_tax_bar = change_in_tax) %>%
         select(!c(final_tax_group_df1, final_tax_group_df2)) %>%
         group_by(agency_major_type) %>%
         gt() %>%
@@ -559,9 +552,8 @@ display_two_bills_simplified_MISMATCHED <- function(df1, df2, import_col) {
         cols_label(
             agency_major_type = "",
             change_in_tax = "Change in Tax Amount",
-            change_in_tax_bar = "",
         ) %>%
-        cols_hide(columns = !(contains(import_col) | c("agency_major_type", "change_in_tax", "change_in_tax_bar")))
+        cols_hide(columns = !(contains(import_col) | c("agency_major_type", "change_in_tax")))
 }
 
 
