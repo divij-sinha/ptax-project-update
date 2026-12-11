@@ -304,7 +304,6 @@ display_two_bills <- function(df1, df2, import_col) {
             columns = c(eav_res_share_df1, eav_res_share_df2),
             fns = function(x) vapply(x, fmt_share_words, character(1))
         ) %>%
-        gtExtras::gt_plt_bar(column = change_in_tax_bar, color = "orange", width = 12) %>%
         tab_style(
             style = list(
                 cell_text(weight = "bold")
@@ -390,7 +389,6 @@ display_two_bills_simplified <- function(df1, df2, import_col) {
             fmt = ~ fmt_currency(., rows = "sum")
         ) %>%
         fmt_currency(change_in_tax) %>%
-        gtExtras::gt_plt_bar(column = change_in_tax_bar, color = "orange", width = 12) %>%
         tab_style(
             style = list(
                 cell_text(weight = "bold")
@@ -465,7 +463,6 @@ display_two_bills_MISMATCHED <- function(df1, df2, import_col) {
             columns = c(eav_res_share_df1, eav_res_share_df2),
             fns = function(x) vapply(x, fmt_share_words, character(1))
         ) %>%
-        gtExtras::gt_plt_bar(column = change_in_tax_bar, color = "orange", width = 12) %>%
         tab_style(
             style = list(
                 cell_text(weight = "bold")
@@ -549,7 +546,6 @@ display_two_bills_simplified_MISMATCHED <- function(df1, df2, import_col) {
             fmt = ~ fmt_currency(., rows = "sum")
         ) %>%
         fmt_currency(change_in_tax) %>%
-        gtExtras::gt_plt_bar(column = change_in_tax_bar, color = "orange", width = 12) %>%
         tab_style(
             style = list(
                 cell_text(weight = "bold")

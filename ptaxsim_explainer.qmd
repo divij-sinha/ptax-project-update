@@ -497,13 +497,16 @@ if (total_exe_incident == 0 & pin_exe_total == 0) {
 
 
 ```{r quadrants}
-if (abs(change_from_levy) > abs(change_from_share)) {
-  min = -1.2*abs(change_from_levy)
-  max = 1.2*abs(change_from_levy)
-} else {
-  min = -1.2*abs(change_from_share)
-  max = 1.2*abs(change_from_share)
-}
+# if (abs(change_from_levy) > abs(change_from_share)) {
+#   min = -1.2*abs(change_from_levy)
+#   max = 1.2*abs(change_from_levy)
+# } else {
+#   min = -1.2*abs(change_from_share)
+#   max = 1.2*abs(change_from_share)
+# }
+
+min = -1.2 * (abs(change_from_levy) + abs(change_from_share))
+max = -1 * min
 
 pin_date = data.frame(x = c(change_from_share), y = c(change_from_levy))
 line_data <- data.frame(x = c(-max, -min), y = c(max, min))
