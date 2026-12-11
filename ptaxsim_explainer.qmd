@@ -89,11 +89,11 @@ muni_area_report_info <- arrow::open_dataset("data/all_pins_geo_current_muni_are
 
 url_base <- "https://mansueto-institute.github.io/ward-reports/muncipality_reports"
 
-display_name <- muni_area_report_info %>% 
+display_name_target <- muni_area_report_info %>% 
     mutate(display_name =if_else(!is.na(area), area_name, display_name)) %>%
     pull(display_name)
-muni_url <- str_glue("{url_base}/{muni_area_report_info %>% pull(report_url_end)}")
 
+muni_url <- str_glue("{url_base}/{muni_area_report_info %>% pull(report_url_end)}")
 ```
 
 
@@ -497,14 +497,6 @@ if (total_exe_incident == 0 & pin_exe_total == 0) {
 
 
 ```{r quadrants}
-# if (abs(change_from_levy) > abs(change_from_share)) {
-#   min = -1.2*abs(change_from_levy)
-#   max = 1.2*abs(change_from_levy)
-# } else {
-#   min = -1.2*abs(change_from_share)
-#   max = 1.2*abs(change_from_share)
-# }
-
 min = -1.2 * (abs(change_from_levy) + abs(change_from_share))
 max = -1 * min
 
@@ -601,7 +593,7 @@ The property tax provides essential funding for operating local services, such a
 
 But property tax bills are complex and can be difficult to understand. The goal of this Explainer is to help property owners in Cook County understand their tax bills and why they go up or down from one year to the next.
 
-If you are interested in how property taxes have changed in your municipality or neighborhood, view our seperate report on [`r str_glue("{display_name}")` here in a new tab](`r muni_url`){target="_blank" rel="noopener noreferrer"}.
+If you are interested in how property taxes have changed in your municipality or neighborhood, view our seperate report on [`r str_glue("{display_name_target}")` here in a new tab](`r muni_url`){target="_blank" rel="noopener noreferrer"}.
 
 ## Your Property
 
@@ -811,6 +803,25 @@ The change in your tax bill is depicted in the figure below.
 #| fig-height: 5
 #| fig-align: center
 quadrant_chart
+```
+
+The below table shows the typical changes for residential taxpayers in `r display_name_target` acorss lower, typical, and higher valued homes.
+
+```{r}
+open_dataset("data/typical_tercile_changes.parquet") %>%
+  collect() %>%
+  filter(display_name == {display_name_target}) %>%
+  add_column(Values = c('Lower', 'Typical', 'Higher'), .before=1) %>%
+  select(-display_name, -tercile, -min_eav, -max_eav) %>%
+  rename_with(~ str_to_title(str_replace_all(., "_", " "))) %>%
+  gt() %>%
+  data_color(
+    columns = "Values",
+    target_columns = everything(),
+    # method = "factor",
+    colors = css_get_colors,
+    autocolor_text = FALSE
+  )
 ```
 
 
@@ -1164,4 +1175,4 @@ There may be exemptions that you qualify for. Learn more about exemptions, inclu
 
 ## Your Neighborhood
 
-If you are interested in how property taxes have changed in your municipality or neighborhood, view our seperate report on [`r str_glue("{display_name}")` here in a new tab](`r muni_url`){target="_blank" rel="noopener noreferrer"}.
+If you are interested in how property taxes have changed in your municipality or neighborhood, view our seperate report on [`r str_glue("{display_name_target}")` here in a new tab](`r muni_url`){target="_blank" rel="noopener noreferrer"}.
