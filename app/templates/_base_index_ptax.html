@@ -74,14 +74,54 @@
             <label for="jurisdiction-input" class="mb-0">
               To instead view a report on your neighborhood or municipality, select your jurisdiction here:
             </label>
-            <input
-              id="jurisdiction-input"
-              list="jurisdiction-list"
-              class="form-control form-control-sm w-auto"
-              placeholder="Start typing a place..."
-              autocomplete="off"
-            />
-            <datalist id="jurisdiction-list"></datalist>
+
+            <!-- DESKTOP: Compact inline search box (hidden on mobile < 768px) -->
+            <div class="position-relative d-none d-md-block" style="min-width: 240px;">
+              <input
+                id="jurisdiction-input"
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Type at least 2 letters..."
+                autocomplete="off"
+              />
+              <div
+                id="jurisdiction-menu"
+                class="dropdown-menu w-100 shadow-sm text-start"
+                style="max-height: 240px; overflow-y: auto;"
+              ></div>
+            </div>
+
+            <!-- MOBILE: Tappable trigger button that opens the search modal (hidden on desktop >= 768px) -->
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm bg-white text-dark d-md-none"
+              data-bs-toggle="modal"
+              data-bs-target="#jurisdictionModal"
+            >
+              Search jurisdictions...
+            </button>
+          </div>
+        </div>
+
+        <!-- MOBILE SEARCH MODAL (Place near the bottom of your <body>) -->
+        <div class="modal fade" id="jurisdictionModal" tabindex="-1" aria-labelledby="jurisdictionModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-fullscreen-sm-down">
+            <div class="modal-content">
+              <div class="modal-header py-2">
+                <h6 class="modal-title" id="jurisdictionModalLabel">Select Jurisdiction</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <input
+                  id="mobile-jurisdiction-input"
+                  type="search"
+                  class="form-control form-control-lg mb-3"
+                  placeholder="Type neighborhood or town..."
+                  autocomplete="off"
+                />
+                <div id="mobile-jurisdiction-results" class="list-group list-group-flush"></div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="row justify-content-center mb-3">
@@ -114,29 +154,102 @@
 <script src="assets/index.js"></script>
 <script src="assets/jurisdictions.js"></script>
 <script>
-  // Build a case-insensitive lookup map from name -> URL
-  const urlMap = new Map(
-    jurisdictions.map(item => [item.name.toLowerCase(), item.url])
-  );
+  const MIN_CHARS = 2;
+  const MAX_RESULTS = 6;
 
-  // Populate the <datalist> with all 237 options
-  const datalistEl = document.getElementById('jurisdiction-list');
-  const fragment = document.createDocumentFragment();
-  jurisdictions.forEach(item => {
-    const option = document.createElement('option');
-    option.value = item.name;
-    fragment.appendChild(option);
-  });
-  datalistEl.appendChild(fragment);
+  function findMatches(rawQuery) {
+    const query = rawQuery.trim().toLowerCase();
+    if (query.length < MIN_CHARS) return [];
 
-  // Open the report in a new tab when a user selects a match
-  const inputEl = document.getElementById('jurisdiction-input');
-  inputEl.addEventListener('change', function () {
-    const url = urlMap.get(this.value.trim().toLowerCase());
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-      this.value = ''; // Clears the input box after opening the new tab
+    return jurisdictions
+      .filter(item => item.name.toLowerCase().includes(query))
+      .sort((a, b) => {
+        const aStarts = a.name.toLowerCase().startsWith(query) ? 0 : 1;
+        const bStarts = b.name.toLowerCase().startsWith(query) ? 0 : 1;
+        return aStarts - bStarts;
+      })
+      .slice(0, MAX_RESULTS);
+  }
+
+  function openReport(url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  // --- DESKTOP INLINE DROPDOWN ---
+  const desktopInput = document.getElementById('jurisdiction-input');
+  const desktopMenu = document.getElementById('jurisdiction-menu');
+
+  desktopInput.addEventListener('input', function () {
+    const matches = findMatches(this.value);
+    desktopMenu.innerHTML = '';
+
+    if (matches.length === 0) {
+      desktopMenu.classList.remove('show');
+      return;
     }
+
+    matches.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dropdown-item small';
+      btn.textContent = item.name;
+      btn.addEventListener('click', () => {
+        openReport(item.url);
+        desktopInput.value = '';
+        desktopMenu.classList.remove('show');
+      });
+      desktopMenu.appendChild(btn);
+    });
+
+    desktopMenu.classList.add('show');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!desktopInput.contains(e.target) && !desktopMenu.contains(e.target)) {
+      desktopMenu.classList.remove('show');
+    }
+  });
+
+  // --- MOBILE MODAL SEARCH ---
+  const modalEl = document.getElementById('jurisdictionModal');
+  const mobileInput = document.getElementById('mobile-jurisdiction-input');
+  const mobileResults = document.getElementById('mobile-jurisdiction-results');
+
+  // Auto-focus the search input as soon as the modal opens
+  modalEl.addEventListener('shown.bs.modal', () => {
+    mobileInput.value = '';
+    mobileResults.innerHTML = '<div class="text-muted small">Type at least 2 letters to search 237 places.</div>';
+    mobileInput.focus();
+  });
+
+  mobileInput.addEventListener('input', function () {
+    const matches = findMatches(this.value);
+    mobileResults.innerHTML = '';
+
+    if (this.value.trim().length < MIN_CHARS) {
+      mobileResults.innerHTML = '<div class="text-muted small">Type at least 2 letters to search 237 places.</div>';
+      return;
+    }
+
+    if (matches.length === 0) {
+      mobileResults.innerHTML = '<div class="text-muted small">No matching jurisdictions found.</div>';
+      return;
+    }
+
+    matches.forEach(item => {
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      // py-3 gives large, thumb-friendly tap height on mobile
+      link.className = 'list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center';
+      link.innerHTML = `<span>${item.name}</span><span class="text-muted small">&nearr;</span>`;
+      link.addEventListener('click', () => {
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) modalInstance.hide();
+      });
+      mobileResults.appendChild(link);
+    });
   });
 </script>
 {% endblock %}
