@@ -821,11 +821,10 @@ typical_data %>%
 current_eav <- tax_bill_current %>% distinct(eav) %>% pull(eav)
 
 values_type <- typical_data %>% filter(min_eav <= current_eav,
-                        max_eav >= current_eav,
-                        Values == "") %>%
+                        max_eav >= current_eav) %>%
   pull(Values)
 
-if (str_length(values_type) == 0){
+if (length(values_type) == 0L || is.na(values_type) || str_length(values_type) == 0L){
   values_type <- 'not typically valued'
 }
 ```
